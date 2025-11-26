@@ -1,0 +1,13 @@
+# виртуальное окружение
+.venv/
+
+# IDE
+.idea/
+
+# pycache
+__pycache__/
+*.pyc
+
+# результаты прогонов
+results.csv
+results/
