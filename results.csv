@@ -1,0 +1,5 @@
+profile,test,какой это тест,TPS,LA_ms,S_ms,активность,clients,threads,duration_s
+oltp,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 50 -j 10 -T 30 testdb,OLTP short tx,17354.74162,2.881,,"c=50, j=10, T=30",50,10,30
+read_optimized,/opt/homebrew/opt/postgresql@15/bin/pgbench -S -c 50 -j 10 -T 30 testdb,Read-only SELECT (-S),154684.571316,0.323,,"c=50, j=10, T=30",50,10,30
+write_heavy,/opt/homebrew/opt/postgresql@15/bin/pgbench -N -c 50 -j 10 -T 60 testdb,Write-heavy (-N),29186.130207,1.713,,"c=50, j=10, T=60",50,10,60
+high_contention,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 100 -j 10 -T 60 testdb,High contention (many clients),15874.570192,6.299,,"c=100, j=10, T=60",100,10,60
