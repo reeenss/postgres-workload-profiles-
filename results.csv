@@ -1,5 +1,9 @@
-profile,test,какой это тест,TPS,LA_ms,S_ms,активность,clients,threads,duration_s
-oltp,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 50 -j 10 -T 30 testdb,OLTP short tx,17354.74162,2.881,,"c=50, j=10, T=30",50,10,30
-read_optimized,/opt/homebrew/opt/postgresql@15/bin/pgbench -S -c 50 -j 10 -T 30 testdb,Read-only SELECT (-S),154684.571316,0.323,,"c=50, j=10, T=30",50,10,30
-write_heavy,/opt/homebrew/opt/postgresql@15/bin/pgbench -N -c 50 -j 10 -T 60 testdb,Write-heavy (-N),29186.130207,1.713,,"c=50, j=10, T=60",50,10,60
-high_contention,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 100 -j 10 -T 60 testdb,High contention (many clients),15874.570192,6.299,,"c=100, j=10, T=60",100,10,60
+profile,test,какой это тест,TPS,LA_ms,throughput_mb_s,S_ms,throughput_blocks_s,xact_delta,активность,clients,threads,duration_s,elapsed_s
+oltp,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 50 -j 8 -T 300 testdb,OLTP short tx (mixed read/write),15927.142601,3.139,5165.296225066622,,661157.9168085277,4778620,"c=400, j=16, T=120",400,16,120,300.14775586128235
+read_optimized,/opt/homebrew/opt/postgresql@15/bin/pgbench -S -c 50 -j 8 -T 300 testdb,Read-only SELECT (-S),145176.716542,0.344,4540.745807358774,,581215.4633419231,43553601,"c=400, j=16, T=120",400,16,120,300.12834310531616
+write_heavy,/opt/homebrew/opt/postgresql@15/bin/pgbench -N -c 50 -j 8 -T 300 testdb,Write-heavy (-N),24396.538808,2.049,2226.3892881685447,,284977.8288855737,7319479,"c=400, j=16, T=120",400,16,120,300.1633331775665
+batch_etl,/opt/homebrew/opt/postgresql@15/bin/pgbench -N -c 50 -j 8 -T 300 testdb,"Batch / ETL write (-N, same load)",10238.635716,4.883,1073.377039049724,,137392.26099836468,6297225,"c=400, j=16, T=120",400,16,120,615.1977002620697
+high-concurrency(oltp),/opt/homebrew/opt/postgresql@15/bin/pgbench -c 50 -j 8 -T 300 testdb,"High-concurrency OLTP (same load, другой конфиг)",4163.028389,12.01,1885.2393560505864,,241310.63757447505,3758453,"c=400, j=16, T=120",400,16,120,902.9197311401367
+hybrid,/opt/homebrew/opt/postgresql@15/bin/pgbench -c 50 -j 8 -T 300 testdb,"Hybrid OLTP/OLAP (mixed, same load)",4525.530526,11.048,1688.700970790246,,216153.72426115148,4327775,"c=400, j=16, T=120",400,16,120,956.4921479225159
+olap,/opt/homebrew/opt/postgresql@15/bin/pgbench -S -c 50 -j 8 -T 300 testdb,"OLAP style, read-only (-S, same load)",149630.579265,0.334,4666.863842844575,,597358.5718841056,44887136,"c=400, j=16, T=120",400,16,120,301.2185368537903
+iot,/opt/homebrew/opt/postgresql@15/bin/pgbench -N -c 50 -j 8 -T 300 testdb,"IoT workload (write-oriented, -N)",24411.267502,2.048,2346.230178965984,,300317.46290764597,7324307,"c=400, j=16, T=120",400,16,120,300.15076088905334
